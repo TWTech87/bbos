@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bbos"
+version = "0.1.0-alpha"
+description = "Bug Bounty OS - Learn while you hack"
+readme = "README.md"
+license = {text = "GPL-3.0"}
+authors = [
+    {name = "Jeremy Barbara - d4rkr34p3r", email = "twtechsd20@gmail.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Education",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+ai = [
+    "ollama>=0.1.0",  # For local LLM
+]
+
+[project.scripts]
+bbos = "bbos.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TWTech87/bbos"
+Documentation = "https://bbos.readthedocs.io"
+Repository = "https://github.com/TWTech87/bbos"
+Issues = "https://github.com/TWTech87/bbos/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bbos"]
